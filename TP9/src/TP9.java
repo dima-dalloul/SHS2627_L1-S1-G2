@@ -33,7 +33,7 @@ public class TP9 {
        }
     }
 
-    public static String rechercher(String nom) throws IOException{
+    public static String rechercher(String nom) throws IOException {
         String numero = "";
 
         FileReader fr = new FileReader("annuaire.txt");
@@ -42,19 +42,19 @@ public class TP9 {
         // Je récupère la première ligne
         String ligne = br.readLine();
 
-        while(ligne != null && numero.equals("")){
+        while (ligne != null && numero.equals("")) {
             String nomExtraitDepuisLigne = ligne.substring(0, nom.length());
 
-            if(nomExtraitDepuisLigne.equals(nom)){
+            if (nomExtraitDepuisLigne.equals(nom)) {
                 numero = ligne.substring(nom.length() + 1);     // + 1 c'est pour sauter l'espace entre le nom et le numéro
             }
 
             ligne = br.readLine();
         }
 
-        if(numero.equals(""))
+        if (numero.equals(""))
             return "INEXISTANT";
         else
             return numero;
-    ]
+    }
 }
